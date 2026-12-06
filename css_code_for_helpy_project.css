@@ -1,0 +1,152 @@
+
+* {
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: #f2f5f1;
+    color: #20322e;
+    text-align: left;
+}
+h1, h2, h3, p {
+    margin-top: 0;
+}
+h1 {
+    color: #ffffff;
+    font-size: 34px;
+    margin-bottom: 5px;
+}
+h2 {
+    color: #174b40;
+    font-size: 22px;
+}
+h3 {
+    color: #174b40;
+    font-size: 17px;
+}
+#welcome-title {
+    letter-spacing: 1px;
+}
+.top-area {
+    background-color: #123b35;
+    color: #ffffff;
+    padding-top: 28px;
+    padding-bottom: 28px;
+    padding-left: 7%;
+    padding-right: 7%;
+}
+.brand-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+.tagline {
+    color: #e8d9bd;
+    margin-bottom: 0;
+}
+.intro {
+    font-size: 18px;
+    margin-top: 22px;
+}
+.main-area {
+    width: 92%;
+    margin-left: 4%;
+    margin-top: 24px;
+}
+.intro-card, .panel, .service-area, .service-card, .output {
+    border-style: solid;
+    border-width: 1px;
+    border-color: #dce5df;
+}
+.intro-card, .panel, .service-area {
+    background-color: #ffffff;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+.intro-card {
+    border-width: 3px;
+    border-color: #d49b4b;
+}
+.small-note, .form-caption {
+    color: #64756e;
+    font-size: 13px;
+}
+.service-row, .content-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+.service-card {
+    background-color: #eef4ef;
+    padding: 16px;
+    flex-grow: 1;
+    flex-basis: 145px;
+}
+.card-text {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+.panel {
+    flex-grow: 1;
+    flex-basis: 300px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+input, textarea, fieldset {
+    border-style: solid;
+    border-width: 1px;
+    border-color: #c8d4cc;
+}
+input, textarea {
+    width: 85%;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #ffffff;
+    color: #20322e;
+}
+input.choice-input {
+    width: auto;
+}
+fieldset {
+    border-color: #dce5df;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+legend {
+    color: #174b40;
+    font-weight: bold;
+}
+
+button {
+    background-color: #174b40;
+    color: #ffffff;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #174b40;
+    padding: 10px;
+    margin-top: 4px;
+    margin-right: 5px;
+    margin-bottom: 4px;
+    margin-left: 0;
+}
+.output {
+    background-color: #f1f6f2;
+    padding: 14px;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+.footer-area {
+    background-color: #123b35;
+    color: #ffffff;
+    text-align: center;
+    padding: 22px;
+}

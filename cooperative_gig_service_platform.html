@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cooperative Gig Services Platform</title>
+    <style>
+* {
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: #f2f5f1;
+    color: #20322e;
+    text-align: left;
+}
+h1, h2, h3, p {
+    margin-top: 0;
+}
+h1 {
+    color: #ffffff;
+    font-size: 34px;
+    margin-bottom: 5px;
+}
+h2 {
+    color: #174b40;
+    font-size: 22px;
+}
+h3 {
+    color: #174b40;
+    font-size: 17px;
+}
+#welcome-title {
+    letter-spacing: 1px;
+}
+.top-area {
+    background-color: #123b35;
+    color: #ffffff;
+    padding-top: 28px;
+    padding-bottom: 28px;
+    padding-left: 7%;
+    padding-right: 7%;
+}
+.brand-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+.tagline {
+    color: #e8d9bd;
+    margin-bottom: 0;
+}
+.intro {
+    font-size: 18px;
+    margin-top: 22px;
+}
+.main-area {
+    width: 92%;
+    margin-left: 4%;
+    margin-top: 24px;
+}
+.intro-card, .panel, .service-area, .service-card, .output {
+    border-style: solid;
+    border-width: 1px;
+    border-color: #dce5df;
+}
+.intro-card, .panel, .service-area {
+    background-color: #ffffff;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+.intro-card {
+    border-width: 3px;
+    border-color: #d49b4b;
+}
+.small-note, .form-caption {
+    color: #64756e;
+    font-size: 13px;
+}
+.service-row, .content-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+.service-card {
+    background-color: #eef4ef;
+    padding: 16px;
+    flex-grow: 1;
+    flex-basis: 145px;
+}
+.card-text {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+.panel {
+    flex-grow: 1;
+    flex-basis: 300px;
+}
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+input, textarea, fieldset {
+    border-style: solid;
+    border-width: 1px;
+    border-color: #c8d4cc;
+}
+input, textarea {
+    width: 85%;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #ffffff;
+    color: #20322e;
+}
+input.choice-input {
+    width: auto;
+}
+
+fieldset {
+    border-color: #dce5df;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+legend {
+    color: #174b40;
+    font-weight: bold;
+}
+
+button {
+    background-color: #174b40;
+    color: #ffffff;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #174b40;
+    padding: 10px;
+    margin-top: 4px;
+    margin-right: 5px;
+    margin-bottom: 4px;
+    margin-left: 0;
+}
+.output {
+    background-color: #f1f6f2;
+    padding: 14px;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+.footer-area {
+    background-color: #123b35;
+    color: #ffffff;
+    text-align: center;
+    padding: 22px;
+}
+    </style>
+</head>
+<body>
+    <div class="top-area">
+        <div class="brand-row">
+            <div>
+                <h1 id="welcome-title">Cooperative Gig Services Platform</h1>
+                <p class="tagline">Fair work. Fair rates. Stronger communities.</p>
+            </div>
+        </div>
+        <!-- Inline CSS -->
+        <p class="intro" style="font-weight: bold;">Book trusted local services and support cooperative workers.</p>
+        <button onclick="sayHello()">Say hello</button>
+        <span id="hello-message"></span>
+    </div>
+
+    <div class="main-area">
+        <div class="intro-card">
+            <h2>Local help, built on fair work</h2>
+            <p>Find a worker, request a service, and see how each payment supports workers and the community.</p>
+        </div>
+
+        <div class="service-area">
+            <h2>Services available</h2>
+            <div class="service-row">
+                <div class="service-card"><h3>Electrician</h3><p class="card-text">Electrical repair and fitting</p></div>
+                <div class="service-card"><h3>Plumber</h3><p class="card-text">Leaks, taps and pipe work</p></div>
+                <div class="service-card"><h3>Carpenter</h3><p class="card-text">Furniture and wood work</p></div>
+                <div class="service-card"><h3>Painter</h3><p class="card-text">Home painting support</p></div>
+                <div class="service-card"><h3>Domestic help</h3><p class="card-text">Household assistance</p></div>
+                <div class="service-card"><h3>AC technician</h3><p class="card-text">AC service and repair</p></div>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <div class="panel">
+                <h2>1. Find a worker</h2>
+                <form>
+                    <label for="service-choice">Choose a service</label>
+                    <input type="text" id="service-choice" list="service-list" placeholder="Example: plumber" required autofocus>
+                    <datalist id="service-list">
+                        <option value="Electrician">
+                        <option value="Plumber">
+                        <option value="Carpenter">
+                        <option value="Painter">
+                        <option value="Domestic help">
+                        <option value="AC technician">
+                    </datalist>
+                    <label for="search-area">Your area</label>
+                    <input type="text" id="search-area" placeholder="Enter your area">
+                    <button type="button" onclick="findWorkers()">Search workers</button>
+                </form>
+                <div class="output" id="worker-results"></div>
+            </div>
+
+            <div class="panel">
+                <h2>2. Book a service</h2>
+                <form>
+                    <fieldset>
+                        <legend>Customer details</legend>
+                        <label for="customer-name">Full name</label>
+                        <input type="text" id="customer-name" maxlength="40" placeholder="Your name" required>
+                        <label for="customer-phone">Phone number</label>
+                        <input type="tel" id="customer-phone" maxlength="10" pattern="[0-9]{10}" placeholder="10 digit number" required>
+                        <label for="customer-email">Email (optional)</label>
+                        <input type="email" id="customer-email" placeholder="name@example.com">
+                    </fieldset>
+                    <fieldset>
+                        <legend>Service details</legend>
+                        <label for="booking-worker">Worker</label>
+                        <input type="text" id="booking-worker" list="worker-list" placeholder="Select a sample worker" required>
+                        <datalist id="worker-list">
+                            <option value="Murugan R">
+                            <option value="Kavitha S">
+                            <option value="Ravi K">
+                        </datalist>
+                        <label for="booking-date">Preferred date</label>
+                        <input type="date" id="booking-date" required>
+                        <label for="booking-month">Preferred month (planning)</label>
+                        <input type="month" id="booking-month">
+                        <label for="booking-hours">Estimated hours</label>
+                        <input type="number" id="booking-hours" min="1" max="8" value="2" required>
+                        <label for="booking-address">Service address</label>
+                        <textarea id="booking-address" rows="3" cols="30" placeholder="Street, area and landmark" required></textarea>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Payment and agreement</legend>
+                        <p class="form-caption">Payment method</p>
+                        <input class="choice-input" type="radio" id="pay-cash" name="payment" value="Cash" onclick="choosePayment('Cash')">
+                        <label for="pay-cash">Cash</label>
+                        <input class="choice-input" type="radio" id="pay-upi" name="payment" value="UPI" onclick="choosePayment('UPI')">
+                        <label for="pay-upi">UPI</label>
+                        <p><input class="choice-input" type="checkbox" id="fair-rate" onclick="toggleAgree()"> <label for="fair-rate">I accept the cooperative fair-rate terms</label></p>
+                    </fieldset>
+                    <button type="button" onclick="bookService()">Confirm booking</button>
+                </form>
+                <div class="output" id="booking-receipt"></div>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <div class="panel">
+                <h2>3. My bookings</h2>
+                <label for="booking-search-phone">Phone number used for booking</label>
+                <input type="tel" id="booking-search-phone" maxlength="10" placeholder="Enter phone number">
+                <button onclick="showBooking()">Show booking</button>
+                <button onclick="cancelBooking()">Cancel booking</button>
+                <div class="output" id="my-booking-output">No booking searched yet.</div>
+            </div>
+            <div class="panel">
+                <h2>4. Join as a worker</h2>
+                <form>
+                    <label for="worker-name">Full name</label>
+                    <input type="text" id="worker-name" required placeholder="Your full name">
+                    <label for="worker-skill">Main skill</label>
+                    <input type="text" id="worker-skill" list="worker-skills" required placeholder="Choose your skill">
+                    <datalist id="worker-skills">
+                        <option value="Electrician">
+                        <option value="Plumber">
+                        <option value="Carpenter">
+                        <option value="Painter">
+                        <option value="Domestic help">
+                        <option value="AC technician">
+                    </datalist>
+                    <label for="worker-area">Service area</label>
+                    <input type="text" id="worker-area" required placeholder="Your area">
+                    <label for="worker-rate">Expected hourly rate (Rs)</label>
+                    <input type="number" id="worker-rate" min="180" max="450" step="10" required>
+                    <label for="worker-password">Create a password (6 to 12 characters, demo only)</label>
+                    <input type="password" id="worker-password" maxlength="12" required>
+                    <label for="worker-id-file">ID proof</label>
+                    <input class="choice-input" type="file" id="worker-id-file">
+                    <button type="button" onclick="joinWorker()">Submit worker interest</button>
+                </form>
+                <div class="output" id="worker-join-output"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-area">Cooperative Gig Services Platform | Always ready to help you | cooperativegigserviceplatform@gmail.com</div>
+
+    <script>
+
+let savedBooking = null;
+let bookingStatus = "No booking saved";
+let payment = "";
+let agreed = false;
+
+const workers = {
+    murugan: { name: "Murugan R", skill: "electrician", area: "Adyar", rate: 250 },
+    kavitha: { name: "Kavitha S", skill: "plumber", area: "Velachery", rate: 220 },
+    ravi: { name: "Ravi K", skill: "carpenter", area: "Ambattur", rate: 300 },
+    anbu: { name: "Anbu M", skill: "painter", area: "Adyar", rate: 280 },
+    lakshmi: { name: "Lakshmi D", skill: "domestic help", area: "Velachery", rate: 200 },
+    dinesh: { name: "Dinesh P", skill: "ac technician", area: "Ambattur", rate: 350 }
+};
+
+const cleanText = (text = "") => text.trim();
+const formatText = (text = "") => cleanText(text).toLowerCase();
+const welcomeMessage = (name = "Guest") => `Welcome to Cooperative Gig Services Platform, ${name}!`;
+
+function choosePayment(method) {
+    payment = method;
+}
+
+function toggleAgree() {
+    if (agreed === true) {
+        agreed = false;
+    } else {
+        agreed = true;
+    }
+}
+
+function sayHello() {
+    let name = prompt("Enter your name:");
+    if (name === null) {
+        document.getElementById("hello-message").textContent = " Hello! Welcome to Cooperative Gig Services Platform.";
+    } else {
+        document.getElementById("hello-message").textContent = " " + welcomeMessage(cleanText(name));
+    }
+}
+
+function findWorkers() {
+    let wantedSkill = formatText(document.getElementById("service-choice").value);
+    let wantedArea = formatText(document.getElementById("search-area").value);
+    let result = "";
+    let count = 0;
+
+    if (wantedSkill === "") {
+        alert("Please enter a service name.");
+        return false;
+    }
+
+    for (let key in workers) {
+        let worker = workers[key];
+        if (worker.skill.includes(wantedSkill) || wantedSkill.includes(worker.skill)) {
+            if (wantedArea === "" || formatText(worker.area).includes(wantedArea)) {
+                result += `${worker.name} - ${worker.skill} - ${worker.area} - Rs ${worker.rate}/hour<br>`;
+                count++;
+            }
+        }
+    }
+
+    if (count === 0) {
+        result = "No sample worker matched. Try another service or leave the area blank.";
+    }
+    document.getElementById("worker-results").innerHTML = result;
+}
+
+function bookService() {
+    let customerName = cleanText(document.getElementById("customer-name").value);
+    let phone = cleanText(document.getElementById("customer-phone").value);
+    let worker = cleanText(document.getElementById("booking-worker").value);
+    let date = document.getElementById("booking-date").value;
+    let hours = document.getElementById("booking-hours").value;
+    let address = cleanText(document.getElementById("booking-address").value);
+
+    if (customerName === "" || phone.length != 10 || worker === "" || date === "" || address === "" || payment === "" || agreed === false) {
+        alert("Please complete the required fields, choose a payment method and accept the fair-rate terms.");
+        return false;
+    }
+
+    if (confirm("Confirm this sample booking?") === false) {
+        document.getElementById("booking-receipt").textContent = "Booking was not confirmed.";
+        return false;
+    }
+
+    savedBooking = {
+        customer: customerName,
+        phone: phone,
+        worker: worker,
+        date: date,
+        hours: hours,
+        payment: payment,
+        address: address
+    };
+    bookingStatus = "Booking confirmed";
+    document.getElementById("booking-receipt").innerHTML =
+        `Booking confirmed!<br>Customer: ${customerName}<br>Worker: ${worker}<br>Date: ${date}<br>Hours: ${hours}<br>Payment: ${payment}<br>Status: ${bookingStatus}`;
+}
+
+function showBooking() {
+    let phone = cleanText(document.getElementById("booking-search-phone").value);
+    if (savedBooking === null || phone != savedBooking.phone) {
+        document.getElementById("my-booking-output").textContent = "No matching booking found in this page session.";
+    } else {
+        document.getElementById("my-booking-output").innerHTML =
+            `Customer: ${savedBooking.customer}<br>Worker: ${savedBooking.worker}<br>Date: ${savedBooking.date}<br>Status: ${bookingStatus}`;
+    }
+}
+
+function cancelBooking() {
+    if (savedBooking === null) {
+        alert("There is no booking to cancel.");
+        return;
+    }
+    if (confirm("Are you sure you want to cancel this sample booking?")) {
+        bookingStatus = "Cancelled";
+        document.getElementById("my-booking-output").textContent = "Booking status: Cancelled";
+        document.getElementById("booking-receipt").textContent = "This sample booking has been cancelled.";
+        savedBooking = null;
+    }
+}
+
+function joinWorker() {
+    let name = cleanText(document.getElementById("worker-name").value);
+    let skill = cleanText(document.getElementById("worker-skill").value);
+    let area = cleanText(document.getElementById("worker-area").value);
+    let rate = document.getElementById("worker-rate").value;
+    let password = document.getElementById("worker-password").value;
+    if (name === "" || skill === "" || area === "" || rate === "") {
+        alert("Please complete the worker interest form.");
+        return false;
+    }
+    if (password.length < 6) {
+        alert("The password must have at least 6 characters.");
+        return false;
+    }
+    document.getElementById("worker-join-output").textContent =
+        `Thank you, ${name.toUpperCase()}. Your ${skill.toLowerCase()} interest for ${area} has been recorded on this page only. Requested rate: Rs ${rate}/hour.`;
+}
+    </script>
+</body>
+</html>

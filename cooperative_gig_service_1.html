@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cooperative Gig Service Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-area">
+        <div class="brand-row">
+            <div>
+                <h1 id="welcome-title">Cooperative Gig Service Platform</h1>
+                <p class="tagline">Fair work. Fair rates. Stronger communities.</p>
+            </div>
+        </div>
+        <!-- Inline CSS -->
+        <p class="intro" style="font-weight: bold;">Book trusted local services and support cooperative workers.</p>
+        <button onclick="sayHello()">Say hello</button>
+        <span id="hello-message"></span>
+    </div>
+
+    <div class="main-area">
+        <div class="intro-card">
+            <h2>Local help, built on fair work</h2>
+            <p>Find a worker, request a service, and see how each payment supports workers and the community.</p>
+        </div>
+
+        <div class="service-area">
+            <h2>Services available</h2>
+            <div class="service-row">
+                <div class="service-card"><h3>Electrician</h3><p class="card-text">Electrical repair and fitting</p></div>
+                <div class="service-card"><h3>Plumber</h3><p class="card-text">Leaks, taps and pipe work</p></div>
+                <div class="service-card"><h3>Carpenter</h3><p class="card-text">Furniture and wood work</p></div>
+                <div class="service-card"><h3>Painter</h3><p class="card-text">Home painting support</p></div>
+                <div class="service-card"><h3>Domestic help</h3><p class="card-text">Household assistance</p></div>
+                <div class="service-card"><h3>AC technician</h3><p class="card-text">AC service and repair</p></div>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <div class="panel">
+                <h2>1. Find a worker</h2>
+                <form>
+                    <label for="service-choice">Choose a service</label>
+                    <input type="text" id="service-choice" list="service-list" placeholder="Example: plumber" required autofocus>
+                    <datalist id="service-list">
+                        <option value="Electrician">
+                        <option value="Plumber">
+                        <option value="Carpenter">
+                        <option value="Painter">
+                        <option value="Domestic help">
+                        <option value="AC technician">
+                    </datalist>
+                    <label for="search-area">Your area</label>
+                    <input type="text" id="search-area" placeholder="Enter your area">
+                    <button type="button" onclick="findWorkers()">Search workers</button>
+                </form>
+                <div class="output" id="worker-results"></div>
+            </div>
+
+            <div class="panel">
+                <h2>2. Book a service</h2>
+                <form>
+                    <fieldset>
+                        <legend>Customer details</legend>
+                        <label for="customer-name">Full name</label>
+                        <input type="text" id="customer-name" maxlength="40" placeholder="Your name" required>
+                        <label for="customer-phone">Phone number</label>
+                        <input type="tel" id="customer-phone" maxlength="10" pattern="[0-9]{10}" placeholder="10 digit number" required>
+                        <label for="customer-email">Email (optional)</label>
+                        <input type="email" id="customer-email" placeholder="name@example.com">
+                    </fieldset>
+                    <fieldset>
+                        <legend>Service details</legend>
+                        <label for="booking-worker">Worker</label>
+                        <input type="text" id="booking-worker" list="worker-list" placeholder="Select a sample worker" required>
+                        <datalist id="worker-list">
+                            <option value="Murugan R">
+                            <option value="Kavitha S">
+                            <option value="Ravi K">
+                        </datalist>
+                        <label for="booking-date">Preferred date</label>
+                        <input type="date" id="booking-date" required>
+                        <label for="booking-month">Preferred month (planning)</label>
+                        <input type="month" id="booking-month">
+                        <label for="booking-hours">Estimated hours</label>
+                        <input type="number" id="booking-hours" min="1" max="8" value="2" required>
+                        <label for="booking-address">Service address</label>
